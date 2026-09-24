@@ -1,5 +1,7 @@
 allowBuilds:
   '@prisma/engines': true
   '@scarf/scarf': true
+  '@sentry/node-cpu-profiler': false
   argon2: true
   prisma: false
+  unrs-resolver: false

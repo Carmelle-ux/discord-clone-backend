@@ -1,15 +1,6 @@
 import { OpenAPIObject } from '@nestjs/swagger';
 
-/**
- * Ajoute les routes auto-gérées par Better Auth (middleware) au document Swagger.
- * Ces routes ne passent pas par un contrôleur NestJS, donc Swagger ne les détecte
- * pas automatiquement. On les documente manuellement ici.
- *
- * Préfixe réel : /api/auth (valeur par défaut de Better Auth, car `basePath`
- * n'est pas surchargé dans auth.ts).
- */
 export function addBetterAuthPaths(doc: OpenAPIObject): void {
-  // ── POST /api/auth/sign-up/email ─────────────────────────────────────
   doc.paths['/api/auth/sign-up/email'] = {
     post: {
       tags: ['Auth (Better Auth)'],
@@ -142,7 +133,6 @@ export function addBetterAuthPaths(doc: OpenAPIObject): void {
     },
   };
 
-  // ── POST /api/auth/sign-in/email ─────────────────────────────────────
   doc.paths['/api/auth/sign-in/email'] = {
     post: {
       tags: ['Auth (Better Auth)'],
@@ -277,7 +267,6 @@ export function addBetterAuthPaths(doc: OpenAPIObject): void {
     },
   };
 
-  // ── POST /api/auth/sign-out ───────────────────────────────────────────
   doc.paths['/api/auth/sign-out'] = {
     post: {
       tags: ['Auth (Better Auth)'],

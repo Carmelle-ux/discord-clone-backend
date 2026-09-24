@@ -69,8 +69,18 @@ export class AuthUserService {
       where: { id: userId },
     });
 
-    if (!user || !user.password) {
+    if (!user) {
       throw new NotFoundException('Utilisateur non trouvé');
+    }
+
+    const account = await this.prisma.account.findFirst({
+      where: { userId, providerId: 'credential' },
+    });
+
+    if (!account || !account.password) {
+      throw new NotFoundException(
+        'Compte introuvable ou mot de passe non défini',
+      );
     }
 
     if (dto.new_password !== dto.confirm_password) {
@@ -80,7 +90,7 @@ export class AuthUserService {
     }
 
     const isPasswordValid = await hashCheck(
-      user.password,
+      account.password,
       dto.current_password,
     );
     if (!isPasswordValid) {
@@ -96,10 +106,7 @@ export class AuthUserService {
         data: { password: hashedPassword },
       }),
       this.prisma.account.updateMany({
-        where: {
-          userId,
-          providerId: 'credential',
-        },
+        where: { userId, providerId: 'credential' },
         data: { password: hashedPassword },
       }),
     ]);
